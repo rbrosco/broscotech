@@ -1,397 +1,406 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
-  Code2,
-  Cpu,
-  Layers,
-  Server,
-  Zap,
-  Bot,
-  MessageSquare,
-  ShieldCheck,
-  CheckCircle2,
-  ExternalLink,
-  Github,
-  Mail,
-  ArrowRight,
-  Database,
-  Cloud,
   Sparkles,
-  Phone,
-  FileCode2,
-  GitBranch,
-  Terminal as TerminalIcon,
-  Compass,
+  Bot,
+  Zap,
+  ArrowRight,
+  ShieldCheck,
+  Server,
+  Layers,
+  Code2,
   Workflow,
   Boxes,
-  Award,
-  MapPin,
+  Database,
+  Terminal as TerminalIcon,
+  Phone,
+  Mail,
+  Linkedin,
+  Github,
+  CheckCircle2,
+  MessageSquare,
+  Building2,
+  ExternalLink,
+  ChevronRight,
+  Menu,
+  X,
   Send,
-  Moon,
   Sun,
-  Activity,
-  Sliders,
-  Calendar,
-  DollarSign,
-  Clock,
-  ArrowUpRight,
-  Check,
-  Play
-} from 'lucide-react';
+  Moon,
+  MapPin,
+  Flame,
+  Award,
+  Cpu
+} from "lucide-react";
 
-import Hero3DScene from './components/Hero3DScene.tsx';
-import BentoCard from './components/BentoCard.tsx';
-import AIAccelerationBanner from './components/AIAccelerationBanner.tsx';
-import ProductShowcase from './components/ProductShowcase.tsx';
-import { PlannerSdrMockup, EasyConnectMockup, DripCastMockup } from './components/ProductMockups.tsx';
+import Hero3DScene from "./components/Hero3DScene.tsx";
+import AIAccelerationBanner from "./components/AIAccelerationBanner.tsx";
+import ProductShowcase from "./components/ProductShowcase.tsx";
+import HermesConsultingSection from "./components/HermesConsultingSection.tsx";
+import ServicesSection from "./components/ServicesSection.tsx";
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'all' | 'frontend' | 'backend' | 'ai' | 'devops'>('all');
-  const [heroPreviewTab, setHeroPreviewTab] = useState<'planner' | 'easyconnect' | 'dripcast'>('planner');
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<"all" | "frontend" | "backend" | "ai" | "devops">("all");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
 
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains('dark');
-    setTheme(isDark ? 'dark' : 'light');
+    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialTheme = isDark ? "dark" : "light";
+    setTheme(initialTheme);
+    document.documentElement.classList.toggle("dark", initialTheme === "dark");
   }, []);
 
   const toggleTheme = () => {
-    if (theme === 'light') {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('broscotech-theme', 'dark');
-      setTheme('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('broscotech-theme', 'light');
-      setTheme('light');
-    }
+    const newTheme = theme === "dark" ? "light" : "dark";
+    setTheme(newTheme);
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSendMessage = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = `Olá Rogger! Meu nome é ${formData.name} (${formData.email}). Gostaria de falar sobre: ${formData.subject}. Mensagem: ${formData.message}`;
+    const whatsappUrl = `https://wa.me/5541991747318?text=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, "_blank");
   };
 
   const stats = [
-    { label: 'Engenharia de Software', value: '+7 Anos', subtitle: 'Liderança Técnica & Produção', icon: Award },
-    { label: 'Softwares & Automações', value: '+20 Sistemas', subtitle: 'Operação Ativa Diária', icon: Boxes },
-    { label: 'Uptime & Estabilidade', value: '99.9%', subtitle: 'Monitoramento 24/7', icon: ShieldCheck },
-    { label: 'Sem Intermediários', value: 'Direto CTO', subtitle: 'Do Escopo ao Deploy', icon: Zap },
-  ];
-
-  const pillars = [
-    {
-      icon: MessageSquare,
-      badge: 'OMNICHANNEL & BOT',
-      title: 'WhatsApp Comercial, Atendimento & IA',
-      problem: 'Atendimento desorganizado, clientes esperando horas por resposta e leads qualificados perdidos sem registro.',
-      solution: 'Motor Omnichannel no WhatsApp com triagem por IA, múltiplos operadores no mesmo número e webhook para seu CRM 24h por dia.',
-      color: 'from-emerald-500 to-teal-500',
-      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/80',
-      glow: 'rgba(16, 185, 129, 0.2)',
-      metric: 'Tempo de 1ª resposta < 15s'
-    },
-    {
-      icon: Boxes,
-      badge: 'SAAS & KANBAN',
-      title: 'Sistemas & Plataformas Sob Medida',
-      problem: 'Planilhas confusas, processos manuais e ferramentas prontas engessadas que não se adaptam à sua empresa.',
-      solution: 'Painéis Kanban, dashboards de gestão e rotinas construídos exatamente para a operação do cliente, eliminando retrabalho.',
-      color: 'from-indigo-500 to-blue-500',
-      badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800/80',
-      glow: 'rgba(99, 102, 241, 0.2)',
-      metric: '-70% tempo em reuniões'
-    },
-    {
-      icon: Calendar,
-      badge: 'MOTOR DE DISTRIBUIÇÃO',
-      title: 'Automação de Conteúdo e Campanhas',
-      problem: 'Tempo gasto postando manualmente e falta de consistência nas redes e canais de comunicação da empresa.',
-      solution: 'Motor que agenda, gera ideias e distribui conteúdo em múltiplos canais sem necessidade de intervenção manual diária.',
-      color: 'from-cyan-500 to-teal-500',
-      badgeClass: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-cyan-800/80',
-      glow: 'rgba(6, 182, 212, 0.2)',
-      metric: '30 dias de autonomia'
-    },
-    {
-      icon: Server,
-      badge: 'INFRA & BACKUP',
-      title: 'Infraestrutura Própria & Segura (Sem Sustos)',
-      problem: 'Sistemas lentos, dados em servidores compartilhados desconhecidos e quedas repentinas de operação.',
-      solution: 'Banco de dados isolado em PostgreSQL 17, rotinas automáticas de backup e monitoramento de integridade 24/7.',
-      color: 'from-amber-500 to-orange-500',
-      badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/80',
-      glow: 'rgba(245, 158, 11, 0.2)',
-      metric: 'Latência < 25ms • 99.9% Uptime'
-    },
+    { label: "Sistemas em Produção", value: "4 SaaS", subtitle: "EasyConnect, Planner, CRM, DripCast" },
+    { label: "Mensagens & Webhooks", value: "+500k/mês", subtitle: "Roteamento assíncrono Baileys & Redis" },
+    { label: "Economia em Infraestrutura", value: "Até 70%", subtitle: "Docker dedicado vs Cloud pública" },
+    { label: "Disponibilidade Operacional", value: "99.9%", subtitle: "Monitoramento e auto-healing 24/7" }
   ];
 
   const processSteps = [
     {
-      num: '01',
-      title: 'Conversa Inicial (30 min)',
-      desc: 'Entendemos o gargalo principal da sua operação e exatamente onde você perde tempo ou faturamento hoje.',
-      tag: 'Diagnóstico Sem Custo'
+      num: "01",
+      title: "Diagnóstico Técnico & Alinhamento",
+      tag: "SEMANA 1",
+      desc: "Análise profunda dos gargalos operacionais da sua empresa, definição de arquitetura e escopo fechado sem enrolação."
     },
     {
-      num: '02',
-      title: 'Proposta Clara & Prazo Fixo',
-      desc: 'Apresento a solução recomendada, o valor fechado de implantação e o cronograma com escopo delimitado.',
-      tag: 'Sem Surpresas'
+      num: "02",
+      title: "Arquitetura & Engenharia Ágil",
+      tag: "SEMANA 2",
+      desc: "Modelagem do banco PostgreSQL, criação das APIs e entrega de protótipo navegável para validação prática."
     },
     {
-      num: '03',
-      title: 'Desenvolvimento Ágil & Testes',
-      desc: 'Você acompanha o sistema ganhando vida semanalmente em ambiente de homologação com dados reais.',
-      tag: 'Entregas Contínuas'
+      num: "03",
+      title: "Integrações & Homologação",
+      tag: "SEMANA 3",
+      desc: "Conexão com WhatsApp Baileys, gateways de pagamento, agentes IA e infraestrutura Docker isolada."
     },
     {
-      num: '04',
-      title: 'Implantação & Autonomia',
-      desc: 'Coloco no ar no seu servidor Linux ou nuvem gerenciada. O código e os dados são seus, com treinamento.',
-      tag: 'Código Proprietário'
-    },
-  ];
-
-  const skills = [
-    { name: 'TypeScript & React 19', level: 'Especialista', category: 'frontend', icon: FileCode2, highlight: true },
-    { name: 'Next.js 15 (App Router)', level: 'Especialista', category: 'frontend', icon: Code2, highlight: true },
-    { name: 'Three.js & WebGL 3D', level: 'Especialista', category: 'frontend', icon: Sparkles, highlight: true },
-    { name: 'Tailwind CSS v4', level: 'Especialista', category: 'frontend', icon: Sliders, highlight: true },
-    { name: 'Bun & Node.js Runtime', level: 'Especialista', category: 'backend', icon: Zap, highlight: true },
-    { name: 'PostgreSQL 17 & TypeORM', level: 'Especialista', category: 'backend', icon: Database, highlight: true },
-    { name: 'Redis Cache & Filas', level: 'Avançado', category: 'backend', icon: Server, highlight: false },
-    { name: 'Vercel AI SDK & LLMs', level: 'Especialista', category: 'ai', icon: Bot, highlight: true },
-    { name: 'Hermes Multi-Agent Fleet', level: 'Especialista', category: 'ai', icon: Cpu, highlight: true },
-    { name: 'Evolution API (WhatsApp)', level: 'Especialista', category: 'ai', icon: MessageSquare, highlight: true },
-    { name: 'n8n Workflow Automation', level: 'Avançado', category: 'ai', icon: GitBranch, highlight: false },
-    { name: 'Docker & Docker Compose', level: 'Especialista', category: 'devops', icon: Layers, highlight: true },
-    { name: 'Nginx, Reverse Proxy & SSL', level: 'Avançado', category: 'devops', icon: Cloud, highlight: false },
-    { name: 'Linux Ubuntu / Servidores VPS', level: 'Avançado', category: 'devops', icon: TerminalIcon, highlight: false },
-    { name: 'Segurança & Fail2ban', level: 'Avançado', category: 'devops', icon: ShieldCheck, highlight: false },
-  ];
-
-  const filteredSkills = activeTab === 'all'
-    ? skills
-    : skills.filter(s => s.category === activeTab);
-
-  const timeline = [
-    {
-      role: 'CTO & Co-Founder',
-      company: 'EasyDev',
-      companyUrl: 'https://dev.easydev.com.br',
-      period: '2023 — Presente',
-      description: 'Liderança técnica geral, definição de arquitetura de software de todas as plataformas corporativas, esteiras de IA, infraestrutura Docker conteinerizada e governança de código.'
-    },
-    {
-      role: 'Senior Technical Support Analyst',
-      company: 'UBVA',
-      period: 'Atuação Contínua',
-      description: 'Análise técnica avançada de infraestrutura e suporte a ambientes críticos de alta demanda, troubleshooting de banco de dados e garantia de estabilidade.'
-    },
-    {
-      role: 'Full-Stack Software Architect & Fundador',
-      company: 'Broscotech',
-      period: '2019 — Presente',
-      description: 'Criação e arquitetura de aplicações SaaS completas, sistemas escaláveis no ecossistema TypeScript/React, agentes autônomos de IA e servidores Linux em produção.'
+      num: "04",
+      title: "Deploy em Produção & Suporte",
+      tag: "GO-LIVE",
+      desc: "Deploy em servidores dedicados com SSL, rotinas de backup automatizadas e suporte sênior contínuo."
     }
   ];
 
-  const handleWhatsAppSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = encodeURIComponent(
-      `Olá Rogger! Meu nome é ${formData.name || 'Cliente'}.\nE-mail: ${formData.email}\nAssunto: ${formData.subject}\n\nMensagem:\n${formData.message}`
-    );
-    window.open(`https://wa.me/5541991747318?text=${text}`, '_blank');
-  };
+  const timeline = [
+    {
+      role: "Sócio & Chief Technology Officer (CTO)",
+      company: "EasyDev CRM",
+      companyUrl: "https://easydev.com.br",
+      period: "2023 — Presente",
+      description: "Liderança executiva de engenharia, arquitetura de microsserviços, inteligência artificial Hermes, integrações Baileys WhatsApp e CRM multimoeda em escala corporativa."
+    },
+    {
+      role: "Fundador & Arquiteto de Software",
+      company: "Broscotech (Laboratório de Inovação)",
+      period: "2020 — Presente",
+      description: "Desenvolvimento e ideação dos produtos EasyConnect, Planner SDR, DripCast e sistemas sob medida para empresas."
+    },
+    {
+      role: "Engenheiro de Software & Automações",
+      company: "Projetos Corporativos B2B",
+      period: "2018 — 2023",
+      description: "Construção de pipelines de dados, integrações com bancos relacionais de alta carga e infraestrutura Linux Docker."
+    }
+  ];
+
+  const skills = [
+    { name: "TypeScript / React", category: "frontend", level: "Especialista", icon: Code2 },
+    { name: "Next.js 15 & Vite", category: "frontend", level: "Avançado", icon: Layers },
+    { name: "Tailwind CSS v4", category: "frontend", level: "Especialista", icon: Sparkles },
+    { name: "Node.js & Bun", category: "backend", level: "Especialista", icon: Server },
+    { name: "PostgreSQL 17 & Redis", category: "backend", level: "Avançado", icon: Database },
+    { name: "REST & Webhooks", category: "backend", level: "Especialista", icon: Workflow },
+    { name: "Hermes Fleet / Agentes IA", category: "ai", level: "Pioneiro", icon: Bot },
+    { name: "Vercel AI SDK & LLMs", category: "ai", level: "Avançado", icon: Zap },
+    { name: "WhatsApp Bot Baileys", category: "ai", level: "Especialista", icon: MessageSquare },
+    { name: "Docker & Compose", category: "devops", level: "Especialista", icon: Boxes },
+    { name: "Nginx & SSL Proxy", category: "devops", level: "Avançado", icon: ShieldCheck },
+    { name: "Linux / Arch / Debian", category: "devops", level: "Especialista", icon: TerminalIcon }
+  ];
+
+  const filteredSkills = activeTab === "all" ? skills : skills.filter((s) => s.category === activeTab);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#060911] text-slate-900 dark:text-slate-100 relative overflow-x-hidden selection:bg-emerald-500/20 selection:text-emerald-900 dark:selection:text-emerald-200 transition-colors duration-300">
+    <div className="min-h-screen bg-[#F8F9FE] dark:bg-[#070914] text-slate-900 dark:text-slate-100 font-sans selection:bg-violet-600 selection:text-white transition-colors duration-200 relative overflow-x-clip">
       
-      {/* Dynamic Background Mesh & Glows */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[950px] h-[600px] bg-gradient-to-b from-indigo-500/10 via-purple-500/5 to-transparent dark:from-indigo-600/15 dark:via-purple-600/10 dark:to-transparent rounded-full blur-[130px]" />
-        <div className="absolute top-[40%] -right-40 w-[600px] h-[600px] bg-gradient-to-t from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-500/10 dark:via-teal-500/5 dark:to-transparent rounded-full blur-[140px]" />
-      </div>
+      {/* Aurora Ambient Glows */}
+      <div className="fixed top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-br from-violet-600/15 via-indigo-600/15 to-blue-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="fixed bottom-1/4 right-10 w-[550px] h-[550px] bg-gradient-to-bl from-blue-600/15 via-cyan-600/10 to-purple-600/15 rounded-full blur-[150px] pointer-events-none -z-10" />
 
-      {/* Floating Header */}
-      <header className="sticky top-4 z-50 max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between border border-slate-200/80 dark:border-slate-800/80 shadow-lg dark:shadow-2xl">
-          {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-indigo-600 via-purple-600 to-emerald-500 p-[2px] shadow-sm group-hover:scale-105 transition-transform duration-300">
-              <div className="w-full h-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center">
-                <span className="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-emerald-500 dark:from-indigo-400 dark:to-emerald-400 font-mono text-sm tracking-tight">RB</span>
-              </div>
+      {/* HEADER 100% FIXO NO TOPO - Acompanha a rolagem de ponta a ponta */}
+      <header className="fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md bg-white/90 dark:bg-[#070914]/85 border-b border-slate-200/80 dark:border-indigo-900/40 shadow-sm transition-all duration-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+          
+          {/* Logo & Autoridade Broscotech com Símbolo Minimalista Abstrato e Geométrico */}
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group select-none">
+            {/* Símbolo Abstrato Geométrico Angular (Estilo Linear/Vercel: Monograma B em 2 trapézios facetados com corte cirúrgico) */}
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center">
+              <div className="absolute -inset-1 bg-gradient-to-r from-violet-600/30 via-indigo-600/20 to-cyan-500/30 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              <svg
+                viewBox="0 0 32 32"
+                className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)] transition-transform duration-200 group-hover:scale-105"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="brosco-grad-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#7c3aed" />
+                    <stop offset="100%" stopColor="#4f46e5" />
+                  </linearGradient>
+                  <linearGradient id="brosco-grad-bot" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#6366f1" />
+                    <stop offset="100%" stopColor="#06b6d4" />
+                  </linearGradient>
+                </defs>
+
+                {/* Trapézio Superior Angular com Corte Cirúrgico */}
+                <path
+                  d="M 4 3 L 19 3 L 26 10 L 18 14 L 4 14 Z"
+                  fill="url(#brosco-grad-top)"
+                />
+
+                {/* Trapézio Inferior Angular com Corte Cirúrgico Paralelo */}
+                <path
+                  d="M 4 16.5 L 18 16.5 L 27.5 23 L 20.5 30 L 4 30 Z"
+                  fill="url(#brosco-grad-bot)"
+                />
+              </svg>
             </div>
-            <div>
-              <span className="font-bold text-slate-900 dark:text-white text-sm tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">Rogger Brosco</span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">Broscotech • Softwares & IA</span>
+
+            {/* Wordmark Broscotech */}
+            <div className="flex flex-col justify-center shrink-0 whitespace-nowrap">
+              <div className="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                <span className="font-bold text-sm sm:text-[15px] tracking-[0.14em] text-slate-900 dark:text-white uppercase font-sans group-hover:tracking-[0.16em] transition-all duration-300 shrink-0 whitespace-nowrap">
+                  BROSCO<span className="bg-gradient-to-r from-violet-500 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">TECH</span>
+                </span>
+              </div>
+              <span className="text-[10px] font-sans text-slate-500 dark:text-slate-400 font-medium tracking-normal block leading-tight shrink-0 whitespace-nowrap">
+                by Rogger Brosco <span className="text-slate-400 dark:text-indigo-400/70">•</span> CTO EasyDev
+              </span>
             </div>
           </a>
 
-          {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <a href="#solucoes" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Soluções</a>
-            <a href="#produtos" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition font-bold flex items-center gap-1">
-              <span>Vitrine de Softwares</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-ping" />
+          {/* Menu Central: Exatamente 4 links limpos e espaçados */}
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-[11px] font-black text-slate-700 dark:text-slate-300">
+            <a
+              href="#produtos"
+              className="hover:text-indigo-600 dark:hover:text-cyan-400 transition whitespace-nowrap shrink-0"
+            >
+              Softwares
             </a>
-            <a href="#processo" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Como Funciona</a>
-            <a href="#sobre" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Sobre</a>
-            <a href="#contato" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contato</a>
+            <a
+              href="#hermes-consultoria"
+              className="hover:text-indigo-600 dark:hover:text-cyan-400 transition whitespace-nowrap shrink-0 flex items-center gap-1"
+            >
+              <Bot className="w-3 h-3 text-indigo-500" />
+              <span>Consultoria IA</span>
+            </a>
+            <a
+              href="#servicos"
+              className="hover:text-indigo-600 dark:hover:text-cyan-400 transition whitespace-nowrap shrink-0"
+            >
+              Serviços
+            </a>
+            <a
+              href="#sobre"
+              className="hover:text-indigo-600 dark:hover:text-cyan-400 transition whitespace-nowrap shrink-0"
+            >
+              Sobre
+            </a>
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Lado Direito: Tema + Botão WhatsApp Direto */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={toggleTheme}
-              aria-label="Alternar Modo Escuro / Claro"
-              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition border border-slate-200 dark:border-slate-700 cursor-pointer shadow-xs"
-              title={theme === 'dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'}
+              className="p-2 rounded-xl border-2 border-slate-900 dark:border-indigo-900/60 bg-white dark:bg-[#12162b] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#181d38] transition cursor-pointer shadow-[2px_2px_0px_#000] shrink-0"
+              title="Alternar Tema"
             >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-indigo-600" />
-              )}
+              {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-800" />}
             </button>
 
             <a
-              href="https://wa.me/5541991747318?text=Olá%20Rogger,%20vi%20seu%20site%20e%20quero%20entender%20como%20criar%20ou%20implantar%20um%20software%20no%20meu%20negócio"
+              href="https://wa.me/5541991747318?text=Olá%20Rogger,%20quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition duration-200 shadow-md shadow-emerald-600/20"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-black text-xs transition border-2 border-black shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#6366f1] shrink-0 whitespace-nowrap cursor-pointer"
             >
-              <Phone className="w-3.5 h-3.5 text-white" />
-              <span className="hidden xs:inline">Falar no WhatsApp</span>
-              <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
+              <Phone className="w-3.5 h-3.5 fill-white" />
+              <span>Falar com Rogger ⚡</span>
             </a>
+
+            {/* Mobile Hamburger */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden p-2 rounded-xl border-2 border-slate-900 dark:border-indigo-900/60 bg-white dark:bg-[#12162b] text-slate-700 dark:text-slate-300 cursor-pointer shadow-[2px_2px_0px_#000]"
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
+
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden border-t-2 border-slate-900 dark:border-indigo-950 bg-white/95 dark:bg-[#070914]/95 backdrop-blur-xl px-5 py-4 space-y-3 font-black text-xs">
+            <a
+              href="#produtos"
+              onClick={() => setIsMenuOpen(false)}
+              className="block py-2 text-slate-800 dark:text-slate-200 hover:text-indigo-600"
+            >
+              Softwares em Produção
+            </a>
+            <a
+              href="#hermes-consultoria"
+              onClick={() => setIsMenuOpen(false)}
+              className="block py-2 text-slate-800 dark:text-slate-200 hover:text-indigo-600"
+            >
+              Consultoria Hermes IA
+            </a>
+            <a
+              href="#servicos"
+              onClick={() => setIsMenuOpen(false)}
+              className="block py-2 text-slate-800 dark:text-slate-200 hover:text-indigo-600"
+            >
+              Serviços Especializados
+            </a>
+            <a
+              href="#sobre"
+              onClick={() => setIsMenuOpen(false)}
+              className="block py-2 text-slate-800 dark:text-slate-200 hover:text-indigo-600"
+            >
+              Sobre Rogger Brosco
+            </a>
+            <div className="pt-2 border-t border-slate-200 dark:border-indigo-950">
+              <a
+                href="https://wa.me/5541991747318?text=Olá%20Rogger,%20quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 text-white font-black text-xs flex items-center justify-center gap-2 border-2 border-black shadow-[2px_2px_0px_#000]"
+              >
+                <Phone className="w-3.5 h-3.5 fill-white" />
+                <span>Falar no WhatsApp ⚡</span>
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* Main Container */}
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-28">
-
-        {/* 1. HERO SECTION (COPY V2 COM FOCO EM VENDAS & CONVERSÃO) */}
-        <section id="hero" className="relative rounded-3xl overflow-hidden min-h-[620px] sm:min-h-[680px] flex flex-col items-center justify-center text-center p-6 sm:p-12 border border-slate-200/60 dark:border-slate-800/80 bg-gradient-to-b from-slate-900/70 via-slate-950/90 to-slate-900/95 backdrop-blur-md shadow-2xl">
+      {/* Main Content com pt-24 para compensar o header fixo */}
+      <main className="relative z-10 w-full px-4 sm:px-8 xl:px-20 pt-24 sm:pt-28 pb-24 space-y-24">
+        
+        {/* 1. HERO SECTION LIMPA, RESPIRÁVEL E DE ALTO IMPACTO */}
+        <section id="hero" className="relative rounded-3xl overflow-hidden min-h-[520px] flex flex-col items-center justify-center text-center p-6 sm:p-12 lg:p-16 border-2 border-slate-900 dark:border-indigo-900/70 bg-white dark:bg-[#0c0e1e] shadow-[8px_8px_0px_0px_#000] dark:shadow-[8px_8px_0px_0px_#6366f1]">
           
-          {/* 3D Wave Canvas Layer */}
+          {/* Interactive 3D Wireframe Scene */}
           <Hero3DScene theme={theme} />
 
-          {/* Hero Centered Content */}
-          <div className="relative z-10 max-w-3xl mx-auto space-y-6 flex flex-col items-center">
+          {/* Hero Content */}
+          <div className="relative z-10 max-w-4xl space-y-6 flex flex-col items-center">
             
-            {/* Top Badge Superior */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold backdrop-blur-md shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>DISPONÍVEL PARA NOVOS PROJETOS E LICENCIAMENTO DE SOFTWARES</span>
+            {/* Foto do Rogger com Moldura Roxo & Azul */}
+            <div className="relative group cursor-pointer">
+              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 blur opacity-75 group-hover:opacity-100 transition duration-300" />
+              <div className="relative p-1.5 rounded-2xl bg-white dark:bg-black border-2 border-black shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#6366f1]">
+                <img
+                  src="/avatar.png"
+                  alt="Rogger Brosco - CTO EasyDev"
+                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover"
+                />
+                <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-gradient-to-r from-violet-600 to-blue-600 text-white font-mono font-black text-[10px] border-2 border-black shadow-[2px_2px_0px_#000] flex items-center gap-1 shrink-0 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                  ONLINE • CTO
+                </span>
+              </div>
+            </div>
+
+            {/* Sticker Badge Superior */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white text-xs font-mono font-black border-2 border-black -rotate-1 shadow-[3px_3px_0px_#000] shrink-0 whitespace-nowrap">
+              <Sparkles className="w-3.5 h-3.5 fill-white shrink-0" />
+              <span>ROGGER BROSCO • CTO & SÓCIO @ EASYDEV</span>
             </div>
 
             {/* Main Headline H1 */}
             <div className="space-y-4">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-                Softwares sob medida e automações que{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400">
-                  aceleram sua operação e faturam por você.
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+                Arquiteto de Software & Engenharia de IA.{" "}
+                <span className="bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white px-3 py-0.5 rounded-xl border-2 border-black inline-block mt-1 shadow-[2px_2px_0px_#000]">
+                  Liderança Técnica na EasyDev.
                 </span>
               </h1>
               
-              {/* Subtitle / Value Proposition */}
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-normal mx-auto pt-2">
-                Desenvolvo sistemas prontos para rodar, CRMs no WhatsApp e agentes inteligentes para o seu negócio — com arquitetura testada em produção, sem dependência de agências e sem complicação.
+              {/* Subtitle / Positioning */}
+              <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-medium mx-auto pt-2">
+                Desenvolvo plataformas SaaS completas, frotas autônomas de IA (Hermes) e automações WhatsApp Baileys operadas e entregues oficialmente pela <strong className="text-indigo-600 dark:text-cyan-400">EasyDev</strong> para empresas que buscam escala real.
               </p>
             </div>
 
             {/* CTAs Principais */}
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <a
-                href="https://wa.me/5541991747318?text=Olá%20Rogger,%20vi%20seu%20site%20e%20quero%20entender%20como%20criar%20ou%20implantar%20um%20software%20no%20meu%20negócio"
+                href="https://wa.me/5541991747318?text=Olá%20Rogger,%20quero%20conversar%20sobre%20um%20projeto%20com%20a%20EasyDev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/40 hover:scale-[1.02] cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-black text-sm transition border-2 border-black shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#6366f1] hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Phone className="w-4 h-4 text-white" />
-                <span>Quero um Software Para Minha Empresa</span>
-                <ArrowRight className="w-4 h-4" />
+                <Phone className="w-4 h-4 fill-white shrink-0" />
+                <span>Falar com Rogger no WhatsApp ⚡</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
 
               <a
                 href="#produtos"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold text-sm transition shadow-sm backdrop-blur-md hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-[#12162b] hover:bg-slate-100 dark:hover:bg-[#181d38] text-slate-900 dark:text-white font-black text-sm transition border-2 border-black dark:border-indigo-800 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#6366f1] hover:-translate-x-0.5 hover:-translate-y-0.5 shrink-0 whitespace-nowrap"
               >
-                <Boxes className="w-4 h-4 text-emerald-400" />
-                <span>Ver Sistemas em Produção ↓</span>
+                <Boxes className="w-4 h-4 text-indigo-400 shrink-0" />
+                <span>Explorar Softwares Prontos ↓</span>
               </a>
             </div>
 
-            {/* Interactive Hero Preview Quick Tabs (Visual Slot) */}
-            <div className="w-full pt-8 max-w-2xl">
-              <div className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 backdrop-blur-md space-y-3">
-                <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
-                    <span>Sistemas ativos em produção com clientes reais:</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-[11px] font-mono">
-                    <button
-                      onClick={() => setHeroPreviewTab('planner')}
-                      className={`px-2.5 py-1 rounded-lg transition ${
-                        heroPreviewTab === 'planner'
-                          ? 'bg-indigo-600 text-white font-bold'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      Planner SDR
-                    </button>
-                    <button
-                      onClick={() => setHeroPreviewTab('easyconnect')}
-                      className={`px-2.5 py-1 rounded-lg transition ${
-                        heroPreviewTab === 'easyconnect'
-                          ? 'bg-emerald-600 text-white font-bold'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      EasyConnect
-                    </button>
-                    <button
-                      onClick={() => setHeroPreviewTab('dripcast')}
-                      className={`px-2.5 py-1 rounded-lg transition ${
-                        heroPreviewTab === 'dripcast'
-                          ? 'bg-cyan-600 text-white font-bold'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      DripCast
-                    </button>
-                  </div>
-                </div>
-
-                {/* Tab Preview View */}
-                <div className="text-left">
-                  {heroPreviewTab === 'planner' && <PlannerSdrMockup />}
-                  {heroPreviewTab === 'easyconnect' && <EasyConnectMockup />}
-                  {heroPreviewTab === 'dripcast' && <DripCastMockup />}
-                </div>
+            {/* Badges de Autoridade */}
+            <div className="pt-3 flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono">
+              <div className="flex items-center gap-2 p-1.5 px-3 rounded-xl bg-slate-100 dark:bg-[#12162b] border-2 border-black dark:border-indigo-900/80 shadow-[2px_2px_0px_#000] shrink-0 whitespace-nowrap">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
+                <span className="font-black text-slate-900 dark:text-white">Liderança Direta de Engenharia</span>
               </div>
-            </div>
-
-            {/* Executive Identity & Public Github */}
-            <div className="pt-6 border-t border-slate-800/80 w-full flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-300">
-              <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 backdrop-blur-md">
-                <img
-                  src="/avatar.png"
-                  alt="Rogger Brosco"
-                  className="w-6 h-6 rounded-full object-cover border border-emerald-400"
-                />
-                <span className="text-white font-bold">Rogger Brosco</span>
-                <span className="text-slate-500">•</span>
-                <span className="text-emerald-400 font-semibold">CTO @ EasyDev & Arquiteto Broscotech</span>
+              <div className="flex items-center gap-2 p-1.5 px-3 rounded-xl bg-slate-100 dark:bg-[#12162b] border-2 border-black dark:border-indigo-900/80 shadow-[2px_2px_0px_#000] shrink-0 whitespace-nowrap">
+                <span className="font-bold text-slate-600 dark:text-slate-300">Contratos & Operação via</span>
+                <strong className="text-indigo-600 dark:text-cyan-400">EasyDev</strong>
               </div>
-
               <a
                 href="https://github.com/rbrosco"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition font-mono backdrop-blur-md"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#12162b] hover:bg-slate-200 dark:hover:bg-[#181d38] text-slate-900 dark:text-white font-mono text-xs font-black transition border-2 border-black dark:border-indigo-900/80 shadow-[2px_2px_0px_#000] shrink-0 whitespace-nowrap"
               >
-                <Github className="w-3.5 h-3.5" />
+                <Github className="w-3.5 h-3.5 shrink-0" />
                 <span>github.com/rbrosco</span>
               </a>
             </div>
@@ -399,310 +408,217 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. FAIXA DE CREDIBILIDADE & PROVA IMEDIATA */}
-        <section className="bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div key={idx} className="space-y-1.5 text-center md:text-left">
-                  <div className="flex items-center justify-center md:justify-start gap-2 text-emerald-600 dark:text-emerald-400">
-                    <Icon className="w-4 h-4" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-sans">{item.label}</span>
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight">{item.value}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">{item.subtitle}</div>
+        {/* 2. STATS STRIP & CREDIBILIDADE COM ESPAÇAMENTO */}
+        <section className="bg-white dark:bg-[#0c0e1e] rounded-3xl p-6 sm:p-10 border-2 border-slate-900 dark:border-indigo-900/60 shadow-[6px_6px_0px_0px_#000] dark:shadow-[6px_6px_0px_0px_#6366f1] space-y-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {stats.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#6366f1] space-y-1.5"
+              >
+                <div className="text-[10px] font-mono font-black uppercase text-indigo-600 dark:text-indigo-400">
+                  {item.label}
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Trust Strip: Logos & Tecnologias */}
-          <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">
-              Empresas & Tecnologias em Produção:
-            </span>
-            <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-slate-600 dark:text-slate-300 font-medium">
-              <span>EasyDev CRM</span>
-              <span>•</span>
-              <span>Planner SDR</span>
-              <span>•</span>
-              <span>Solar sem Fronteiras</span>
-              <span>•</span>
-              <span>Next.js 15</span>
-              <span>•</span>
-              <span>PostgreSQL 17</span>
-              <span>•</span>
-              <span>Docker</span>
-              <span>•</span>
-              <span>Hermes Agent Fleet</span>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. OS 4 PILARES DE SOLUÇÕES (COMO EU POSSO AJUDAR SUA EMPRESA) */}
-        <section id="solucoes" className="space-y-8 scroll-mt-28">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold tracking-wide border border-indigo-200/60 dark:border-indigo-800/60">
-                <Compass className="w-3.5 h-3.5" />
-                PILARES DE ENGENHARIA & AUTOMAÇÃO
+                <div className="text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white">
+                  {item.value}
+                </div>
+                <div className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                  {item.subtitle}
+                </div>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-2">
-                Como posso ajudar sua empresa a lucrar mais
-              </h2>
-            </div>
-            <p className="text-slate-500 dark:text-slate-400 text-sm max-w-md font-normal">
-              Resolvo dores operacionais concretas com softwares sob medida, código limpo e arquitetura validada.
-            </p>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {pillars.map((pil, idx) => {
-              const Icon = pil.icon;
-              return (
-                <BentoCard key={idx} glowColor={pil.glow}>
-                  <div className="p-7 sm:p-8 space-y-5 flex flex-col justify-between h-full">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${pil.color} text-white flex items-center justify-center shadow-md shadow-indigo-500/20`}>
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <span className={`text-[11px] font-bold px-3 py-1 rounded-full border ${pil.badgeClass}`}>
-                          {pil.badge}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">{pil.title}</h3>
-
-                      {/* Problem & Solution Breakdown */}
-                      <div className="space-y-2.5 text-xs pt-1">
-                        <div className="p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/30">
-                          <span className="font-bold text-rose-600 dark:text-rose-400 uppercase font-mono text-[10px] block">O Problema:</span>
-                          <p className="text-slate-700 dark:text-slate-300 mt-0.5">{pil.problem}</p>
-                        </div>
-                        <div className="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/30">
-                          <span className="font-bold text-emerald-600 dark:text-emerald-400 uppercase font-mono text-[10px] block">A Solução:</span>
-                          <p className="text-slate-700 dark:text-slate-300 mt-0.5">{pil.solution}</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-400">Impacto Mensurável:</span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">{pil.metric}</span>
-                    </div>
-                  </div>
-                </BentoCard>
-              );
-            })}
+          {/* Trust Strip */}
+          <div className="pt-4 border-t-2 border-slate-200 dark:border-indigo-950 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <span className="font-black text-white uppercase text-[11px] bg-gradient-to-r from-violet-600 to-blue-600 px-2.5 py-1 rounded border border-black shadow-[1px_1px_0px_#000] shrink-0 whitespace-nowrap">
+              ENGENHARIA EASYDEV EM PRODUÇÃO:
+            </span>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-bold text-slate-700 dark:text-slate-300">
+              <span className="px-2.5 py-1 rounded bg-slate-100 dark:bg-[#151933] border border-black dark:border-indigo-900 text-indigo-400 shrink-0 whitespace-nowrap">EasyDev CRM Multimoeda</span>
+              <span className="px-2.5 py-1 rounded bg-slate-100 dark:bg-[#151933] border border-black dark:border-indigo-900 shrink-0 whitespace-nowrap">EasyConnect WhatsApp</span>
+              <span className="px-2.5 py-1 rounded bg-slate-100 dark:bg-[#151933] border border-black dark:border-indigo-900 shrink-0 whitespace-nowrap">Planner SDR</span>
+              <span className="px-2.5 py-1 rounded bg-slate-100 dark:bg-[#151933] border border-black dark:border-indigo-900 shrink-0 whitespace-nowrap">Hermes Fleet IA</span>
+              <span className="px-2.5 py-1 rounded bg-slate-100 dark:bg-[#151933] border border-black dark:border-indigo-900 shrink-0 whitespace-nowrap">PostgreSQL 17 Isolado</span>
+            </div>
           </div>
         </section>
 
-        {/* 4. VITRINE DE SOFTWARES & PRODUTOS REAIS (O CORAÇÃO DA VENDA) */}
+        {/* 3. VITRINE DE SOFTWARES PRONTOS PARA USO (Softwares) */}
         <ProductShowcase />
 
-        {/* 5. VANTAGEM COMPETITIVA COM IA NATIVA */}
-        <section id="vantagens" className="scroll-mt-28">
-          <AIAccelerationBanner />
-        </section>
+        {/* 4. HERMES AGENT CONSULTORIA & IMPLANTAÇÃO (Consultoria Hermes) */}
+        <HermesConsultingSection />
 
-        {/* 6. COMO TRABALHAMOS (MÉTODO EM 4 ETAPAS SEM BUROCRACIA) */}
-        <section id="processo" className="bg-white dark:bg-slate-900/90 rounded-3xl p-8 sm:p-12 space-y-10 border border-slate-200 dark:border-slate-800 shadow-sm scroll-mt-28">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold tracking-wide border border-emerald-200/60 dark:border-emerald-800/60">
-              PROCESSO TRANSPARENTE
+        {/* 5. TUDO QUE FAÇO / SERVIÇOS (Serviços) */}
+        <ServicesSection />
+
+        {/* 6. MANIFESTO DE ENGENHARIA DE VERDADE VS AGÊNCIAS */}
+        <AIAccelerationBanner />
+
+        {/* 7. COMO TRABALHAMOS (Processo em 4 Etapas) */}
+        <section id="processo" className="bg-white dark:bg-[#0c0e1e] rounded-3xl p-6 sm:p-10 space-y-8 border-2 border-slate-900 dark:border-indigo-900/60 shadow-[6px_6px_0px_0px_#000] dark:shadow-[6px_6px_0px_0px_#6366f1] scroll-mt-28">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-gradient-to-r from-violet-600 to-blue-600 text-white text-xs font-mono font-black border-2 border-black -rotate-1 shadow-[2px_2px_0px_#000] shrink-0 whitespace-nowrap">
+                <span>MÉTODO SEM BUROCRACIA • EASYDEV</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mt-2">
+                Como tiramos seu projeto do papel
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Como tiramos seu projeto do papel
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 text-sm">
-              Sem reuniões intermináveis e sem repasse de responsabilidade. Você fala direto com o arquiteto técnico.
+            <p className="text-slate-600 dark:text-slate-300 text-sm max-w-md font-medium">
+              Sem intermediários e sem repasse de responsabilidade. Você fala direto com quem desenha e lidera a entrega do software.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {processSteps.map((step, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3 relative group hover:border-emerald-500/40 transition"
+                className="p-5 rounded-2xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#6366f1] space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl font-extrabold text-indigo-600 dark:text-emerald-400 font-mono">
+                  <span className="text-3xl font-black text-indigo-600 dark:text-cyan-400 font-mono">
                     {step.num}
                   </span>
-                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                  <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-white dark:bg-slate-950 border border-black text-slate-700 dark:text-slate-300 shrink-0 whitespace-nowrap">
                     {step.tag}
                   </span>
                 </div>
-                <h4 className="font-bold text-slate-900 dark:text-white text-base tracking-tight">{step.title}</h4>
-                <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">{step.desc}</p>
+                <h4 className="font-black text-slate-900 dark:text-white text-base tracking-tight">
+                  {step.title}
+                </h4>
+                <p className="text-slate-700 dark:text-slate-300 text-xs leading-relaxed font-medium">
+                  {step.desc}
+                </p>
               </div>
             ))}
           </div>
 
           {/* Quick CTA inside process */}
-          <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span><strong>Garantia de Entrega:</strong> Escopo bem delimitado, código testado e suporte contínuo pós-lançamento.</span>
+          <div className="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-500 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div className="flex items-center gap-2.5 text-slate-900 dark:text-slate-100 font-bold">
+              <CheckCircle2 className="w-5 h-5 text-indigo-600 dark:text-cyan-400 shrink-0" />
+              <span>Garantia de Entrega EasyDev: Escopo claro, código testado, nota fiscal e suporte contínuo pós-lançamento.</span>
             </div>
             <a
-              href="https://wa.me/5541991747318?text=Olá%20Rogger,%20quero%20agendar%20a%20conversa%20inicial%20de%2030%20minutos"
+              href="https://wa.me/5541991747318?text=Olá%20Rogger,%20quero%20agendar%20uma%20conversa%20técnica%20de%2030%20minutos"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition whitespace-nowrap shadow-xs"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-black transition border-2 border-black shadow-[2px_2px_0px_#000] shrink-0 whitespace-nowrap cursor-pointer"
             >
-              Agendar Conversa Inicial (30 min)
+              Agendar Conversa Técnica ⚡
             </a>
           </div>
         </section>
 
-        {/* 7. SOBRE ROGGER BROSCO (AUTORIDADE COM PROXIMIDADE) */}
-        <section id="sobre" className="space-y-10 scroll-mt-28">
-          <div className="bg-white dark:bg-slate-900/90 rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 shadow-sm space-y-8">
+        {/* 8. SOBRE ROGGER BROSCO (Sobre) */}
+        <section id="sobre" className="space-y-8 scroll-mt-28">
+          <div className="bg-white dark:bg-[#0c0e1e] rounded-3xl p-6 sm:p-10 border-2 border-slate-900 dark:border-indigo-900/60 shadow-[6px_6px_0px_0px_#000] dark:shadow-[6px_6px_0px_0px_#6366f1] space-y-8">
             
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold tracking-wide border border-indigo-200/60 dark:border-indigo-800/60">
-                  AUTORIDADE TÉCNICA DIRETA
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-gradient-to-r from-violet-600 to-blue-600 text-white text-xs font-mono font-black border-2 border-black -rotate-1 shadow-[2px_2px_0px_#000] shrink-0 whitespace-nowrap">
+                  <span>QUEM ESTÁ POR TRÁS</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
-                  Engenharia sênior direto com quem constrói — sem intermediários ou repasse para estagiários.
+                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+                  Engenharia sênior com liderança executiva — sem intermediários.
                 </h3>
-                <div className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed space-y-3">
+                <div className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed space-y-3 font-medium">
                   <p>
-                    Sou CTO na EasyDev e fundador da Broscotech. Nos últimos 7 anos, projetei e coloquei em produção sistemas para empresas que precisavam de performance e estabilidade diária.
+                    Sou Sócio & CTO na <strong className="text-indigo-600 dark:text-cyan-400">EasyDev</strong> e fundador da Broscotech. Nos últimos 7 anos, projetei e coloquei em produção sistemas para empresas que precisavam de performance extrema, estabilidade e automação ininterrupta.
                   </p>
                   <p>
-                    Quando você contrata um projeto comigo, você fala direto com o arquiteto técnico: da regra de negócio à linha final de deploy.
+                    Minha missão na EasyDev é garantir que cada linha de código gere valor concreto para o negócio do cliente, desde a modelagem do banco de dados até a orquestração de frotas autônomas de IA.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
+                    href="https://easydev.com.br"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-950 text-white text-xs font-mono font-bold border-2 border-black shadow-[2px_2px_0px_#000] hover:bg-slate-800 transition shrink-0 whitespace-nowrap"
+                  >
+                    <Building2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <span>Conhecer a EasyDev Oficial</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  </a>
+
+                  <a
                     href="https://github.com/rbrosco"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-mono text-xs font-bold transition border border-slate-200 dark:border-slate-700"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#12162b] text-slate-800 dark:text-slate-200 text-xs font-mono font-bold border-2 border-black dark:border-indigo-900 shadow-[2px_2px_0px_#000] hover:bg-slate-200 dark:hover:bg-[#181d38] transition shrink-0 whitespace-nowrap"
                   >
-                    <Github className="w-4 h-4" />
-                    <span>github.com/rbrosco (Código Aberto)</span>
-                  </a>
-                  <a
-                    href="https://dev.easydev.com.br"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition border border-slate-200 dark:border-slate-700"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5 text-indigo-500" />
-                    <span>Conhecer a EasyDev</span>
+                    <Github className="w-3.5 h-3.5 shrink-0" />
+                    <span>github.com/rbrosco</span>
                   </a>
                 </div>
               </div>
 
-              {/* Founder Avatar & Snapshot */}
-              <div className="lg:col-span-4 flex flex-col items-center text-center p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3">
-                <div className="relative">
-                  <img
-                    src="/avatar.png"
-                    alt="Rogger Brosco"
-                    className="w-28 h-28 rounded-full object-cover border-4 border-emerald-500 shadow-xl"
-                  />
-                  <span className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-white" />
-                  </span>
+              {/* Trajetória Timeline */}
+              <div className="lg:col-span-4 p-5 rounded-2xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#6366f1] space-y-4">
+                <div className="text-xs font-mono font-black uppercase text-slate-900 dark:text-white flex items-center gap-2">
+                  <Award className="w-4 h-4 text-indigo-400 shrink-0" />
+                  <span>Trajetória Profissional:</span>
                 </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white text-base">Rogger Brosco</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">CTO & Engenheiro de Software</p>
-                </div>
-                <div className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                  Curitiba • Remoto Global
-                </div>
-              </div>
-            </div>
-
-            {/* Trajetória Timeline */}
-            <div className="space-y-4 pt-6 border-t border-slate-100 dark:border-slate-800">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-mono">
-                Trajetória Profissional em Destaque:
-              </h4>
-              <div className="space-y-3">
-                {timeline.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-900 dark:text-white text-sm">{item.role}</span>
-                        <span className="text-slate-400">•</span>
-                        {item.companyUrl ? (
-                          <a
-                            href={item.companyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
-                          >
-                            <span>{item.company}</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        ) : (
-                          <span className="font-bold text-indigo-600 dark:text-indigo-400">{item.company}</span>
-                        )}
+                <div className="space-y-3">
+                  {timeline.map((item, idx) => (
+                    <div key={idx} className="border-l-2 border-indigo-500 pl-3 space-y-1">
+                      <div className="text-[10px] font-mono text-indigo-600 dark:text-cyan-400 font-bold">
+                        {item.period}
                       </div>
-                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{item.description}</p>
+                      <div className="font-black text-slate-900 dark:text-white text-xs">
+                        {item.role}
+                      </div>
+                      <div className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                        {item.company}
+                      </div>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-mono text-[11px] font-bold self-start md:self-center shrink-0">
-                      {item.period}
-                    </span>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Technical Stack Interativo */}
-            <div className="space-y-4 pt-6 border-t border-slate-100 dark:border-slate-800">
+            {/* Competências Técnicas & Stack */}
+            <div className="pt-6 border-t-2 border-slate-200 dark:border-indigo-950 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-mono">
-                    Stack em Produção:
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Tecnologias testadas em servidores reais.</p>
+                <div className="text-xs font-mono font-black uppercase tracking-wider text-slate-900 dark:text-white">
+                  Stack & Domínios de Engenharia:
                 </div>
-
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-                  {(['all', 'frontend', 'backend', 'ai', 'devops'] as const).map((tab) => (
+                <div className="flex flex-wrap gap-1.5 text-xs font-mono">
+                  {(["all", "frontend", "backend", "ai", "devops"] as const).map((tab) => (
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold capitalize transition cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg border transition cursor-pointer text-[11px] font-bold shrink-0 whitespace-nowrap ${
                         activeTab === tab
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          ? "bg-slate-900 text-white dark:bg-white dark:text-black border-black"
+                          : "bg-slate-100 dark:bg-[#12162b] text-slate-600 dark:text-slate-400 border-slate-300 dark:border-indigo-900 hover:border-black"
                       }`}
                     >
-                      {tab === 'all' ? 'Todos' : tab}
+                      {tab === "all" ? "Todos" : tab}
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {filteredSkills.map((skill, idx) => {
                   const Icon = skill.icon;
                   return (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex items-center gap-2.5 shadow-2xs"
+                      className="p-3 rounded-xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 shadow-[2px_2px_0px_#000] flex items-center gap-2.5"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4" />
+                      <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-black flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-indigo-400" />
                       </div>
                       <div className="min-w-0">
-                        <div className="font-bold text-slate-900 dark:text-white text-xs truncate">{skill.name}</div>
-                        <div className="text-[10px] text-slate-400 font-mono">{skill.level}</div>
+                        <div className="font-black text-slate-900 dark:text-white text-xs whitespace-nowrap">{skill.name}</div>
+                        <div className="text-[10px] text-slate-500 dark:text-indigo-300/80 font-mono font-bold whitespace-nowrap">{skill.level}</div>
                       </div>
                     </div>
                   );
@@ -713,169 +629,154 @@ export default function App() {
           </div>
         </section>
 
-        {/* 8. CHAMADA FINAL DE CONVERSÃO & FORMULÁRIO WHATSAPP (CTA BOTTOM BOX) */}
+        {/* 9. CONTATO & FORMULÁRIO */}
         <section id="contato" className="scroll-mt-28">
-          <div className="relative rounded-3xl bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border border-slate-800 p-8 sm:p-14 shadow-2xl overflow-hidden">
-            
-            {/* Ambient Lighting */}
-            <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-600/15 rounded-full blur-[120px] pointer-events-none" />
-            
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="rounded-3xl bg-white dark:bg-[#0c0e1e] border-2 border-slate-900 dark:border-indigo-900/60 p-6 sm:p-12 shadow-[8px_8px_0px_0px_#000] dark:shadow-[8px_8px_0px_0px_#6366f1] space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               
-              {/* Left Column (5 cols) */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold tracking-wide">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              {/* Left Column */}
+              <div className="lg:col-span-5 space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gradient-to-r from-violet-600 to-blue-600 text-white text-xs font-mono font-black border-2 border-black -rotate-1 shadow-[2px_2px_0px_#000] shrink-0 whitespace-nowrap">
                   <span>VAMOS CONVERSAR SOBRE SEU PROJETO</span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                  Tem um processo que toma tempo demais ou uma ideia de produto para colocar no ar?
-                </h2>
+                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+                  Pronto para construir software de verdade para seu negócio?
+                </h3>
 
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  Não perca semanas com soluções genéricas que não atendem sua rotina. Vamos desenhar um software ou automação que gere resultados imediatos para sua empresa.
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-medium">
+                  Atendimento direto sem filtros comerciais. Responderei com um diagnóstico técnico preliminar e próximos passos objetivos.
                 </p>
 
-                {/* Direct Contacts List */}
                 <div className="space-y-3 pt-2">
                   <a
-                    href="https://wa.me/5541991747318?text=Olá%20Rogger,%20vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20novo%20projeto"
+                    href="https://wa.me/5541991747318?text=Olá%20Rogger,%20quero%20conversar%20sobre%20um%20projeto%20com%20a%20EasyDev"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 text-white transition group shadow-sm"
+                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white shadow-[2px_2px_0px_#000] hover:bg-slate-100 dark:hover:bg-[#181d38] transition"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                      <Phone className="w-5 h-5" />
+                    <div className="flex items-center gap-2.5">
+                      <Phone className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span>WhatsApp Direto: +55 (41) 99174-7318</span>
                     </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-slate-400 uppercase font-mono">WhatsApp Direto</div>
-                      <div className="text-sm font-bold text-white font-mono">(41) 99174-7318</div>
-                    </div>
+                    <span className="text-[10px] font-mono text-emerald-500 font-bold">ONLINE</span>
                   </a>
 
-                  <a
-                    href="mailto:contato@broscotech.com.br"
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/40 text-white transition group shadow-sm"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-slate-400 uppercase font-mono">E-mail Profissional</div>
-                      <div className="text-sm font-bold text-white font-mono">contato@broscotech.com.br</div>
-                    </div>
-                  </a>
+                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 flex items-center gap-2.5 text-xs font-bold text-slate-900 dark:text-white shadow-[2px_2px_0px_#000]">
+                    <Mail className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span>Email: contato@broscotech.com.br</span>
+                  </div>
 
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-300">
-                    <div className="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
-                      <Clock className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-slate-400 uppercase font-mono">Tempo Médio de Resposta</div>
-                      <div className="text-xs font-semibold text-emerald-400">Menos de 2 horas em horário comercial</div>
-                    </div>
+                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 flex items-center gap-2.5 text-xs font-bold text-slate-900 dark:text-white shadow-[2px_2px_0px_#000]">
+                    <MapPin className="w-4 h-4 text-violet-400 shrink-0" />
+                    <span>Sede: Curitiba, PR • Atendimento Global</span>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: Structured Direct Form (7 cols) */}
-              <div className="lg:col-span-7 bg-slate-900/90 rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-xl">
-                <h3 className="text-xl font-bold text-white tracking-tight mb-1">Envie uma Mensagem Direta</h3>
-                <p className="text-xs text-slate-400 mb-6">
-                  Preencha os campos abaixo para abrir a conversa formatada no WhatsApp de Rogger Brosco.
-                </p>
-
-                <form onSubmit={handleWhatsAppSend} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-300">Seu Nome</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Ex: Carlos Silva"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-hidden focus:border-emerald-500 transition"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-300">Seu E-mail</label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="Ex: carlos@empresa.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-hidden focus:border-emerald-500 transition"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300">Assunto / Software de Interesse</label>
+              {/* Right Column: WhatsApp Form */}
+              <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-[#12162b] border-2 border-slate-900 dark:border-indigo-900/70 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#6366f1]">
+                <form onSubmit={handleSendMessage} className="space-y-4">
+                  <div className="space-y-1">
+                    <span className="text-xs font-mono font-black uppercase text-slate-900 dark:text-white">
+                      Seu Nome Completo:
+                    </span>
                     <input
                       type="text"
+                      name="name"
                       required
-                      placeholder="Ex: Implantação de EasyConnect / Planner SDR / Sistema sob medida"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-hidden focus:border-emerald-500 transition"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      placeholder="Ex: Carlos Mendes"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-900 dark:border-indigo-900 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 shadow-inner"
                     />
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300">Detalhes da Necessidade</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <span className="text-xs font-mono font-black uppercase text-slate-900 dark:text-white">
+                        Seu Melhor Email:
+                      </span>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="carlos@empresa.com.br"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-900 dark:border-indigo-900 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 shadow-inner"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <span className="text-xs font-mono font-black uppercase text-slate-900 dark:text-white">
+                        Tipo de Demanda:
+                      </span>
+                      <input
+                        type="text"
+                        name="subject"
+                        required
+                        value={formData.subject}
+                        onChange={handleInputChange}
+                        placeholder="Ex: Consultoria Hermes / SaaS Novo"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-900 dark:border-indigo-900 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 shadow-inner"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <span className="text-xs font-mono font-black uppercase text-slate-900 dark:text-white">
+                      Conte sobre sua empresa e o desafio:
+                    </span>
                     <textarea
+                      name="message"
                       rows={4}
                       required
-                      placeholder="Descreva o que sua empresa precisa, gargalos atuais ou prazos desejados..."
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-hidden focus:border-emerald-500 transition resize-none"
+                      onChange={handleInputChange}
+                      placeholder="Qual o maior gargalo operacional hoje ou o que precisa ser construído?"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-900 dark:border-indigo-900 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 shadow-inner"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-black text-xs transition border-2 border-black shadow-[4px_4px_0px_#000] flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Iniciar Conversa no WhatsApp</span>
+                    <Send className="w-4 h-4 fill-white shrink-0" />
+                    <span>Enviar Mensagem Direta Para Rogger no WhatsApp ⚡</span>
                   </button>
                 </form>
               </div>
 
             </div>
-
           </div>
         </section>
 
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-950/50 backdrop-blur-md py-10 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-800 dark:text-slate-200">Broscotech</span>
-            <span>•</span>
-            <span>Rogger Brosco © {new Date().getFullYear()}</span>
-            <span>•</span>
-            <span className="text-emerald-500 font-mono">Softwares & Automações em Produção</span>
+      <footer className="border-t-2 border-slate-900 dark:border-indigo-900/60 bg-white dark:bg-[#070914] py-8 text-xs">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
+          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-bold">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span>© {new Date().getFullYear()} ROGGER BROSCO • CTO @ EASYDEV</span>
           </div>
 
-          <div className="flex items-center gap-4 font-medium">
-            <a href="https://planner-sdr.broscotech.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition">
-              Planner SDR
+          <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400 font-bold">
+            <a href="https://easydev.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-white transition text-indigo-400 underline">
+              EasyDev Oficial
             </a>
-            <a href="https://dev.easydev.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition">
-              EasyDev
-            </a>
-            <a href="https://github.com/rbrosco" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 transition">
+            <span>•</span>
+            <a href="https://github.com/rbrosco" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition">
               GitHub
             </a>
-            <a href="#hero" className="hover:text-indigo-500 transition">
-              Topo ↑
+            <span>•</span>
+            <a href="#hermes-consultoria" className="hover:text-black dark:hover:text-white transition">
+              Hermes IA
+            </a>
+            <span>•</span>
+            <a href="#hero" className="hover:text-black dark:hover:text-white transition">
+              Voltar ao Topo ↑
             </a>
           </div>
         </div>
