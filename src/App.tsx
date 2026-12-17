@@ -276,17 +276,17 @@ export default function App() {
           <Hero3DScene theme={theme} />
 
           {/* Hero Centered Content */}
-          <div className="relative z-10 w-full min-w-0 max-w-4xl space-y-6 flex flex-col items-center">
+          <div className="relative z-10 max-w-3xl mx-auto space-y-6 flex flex-col items-center">
             
             {/* Top Badge Superior */}
-            <div className="inline-flex items-center gap-2 whitespace-nowrap px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold backdrop-blur-md shadow-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold backdrop-blur-md shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>DISPONÍVEL PARA NOVOS PROJETOS E LICENCIAMENTO DE SOFTWARES</span>
             </div>
 
             {/* Main Headline H1 */}
             <div className="space-y-4">
-              <h1 className="max-w-full break-balance text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
                 Softwares sob medida e automações que{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400">
                   aceleram sua operação e faturam por você.
